@@ -33,13 +33,14 @@ single_task:
   script:
     - echo "Running a single deployment task"
 
-# ✅ Multiple Task Deployment (as array of strings)
+# ✅ Multiple Task Deployment (correct array format)
 multi_task:
   stage: multi_task
   script:
-    - echo "Task 1: Setup"
-    - echo "Task 2: Build"
-    - echo "Task 3: Validate"
+    - |
+      echo "Task 1: Setup"
+      echo "Task 2: Build"
+      echo "Task 3: Validate"
 
 # ✅ Multiple Stage Pipelines
 build_app:
@@ -101,7 +102,7 @@ scheduled_job:
   only:
     - schedules
 
-# ✅ Matrix Builds (using parallel matrix)
+# ✅ Matrix Builds
 matrix_test:
   stage: test
   parallel:
