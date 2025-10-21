@@ -26,7 +26,6 @@ stages:
 
 variables:
   APP_ENV: "staging"
-  TEST_MATRIX: "python3.9 python3.10"
 
 # ✅ Single Task Deployment
 single_task:
@@ -34,7 +33,7 @@ single_task:
   script:
     - echo "Running a single deployment task"
 
-# ✅ Multiple Task Deployment
+# ✅ Multiple Task Deployment (as array of strings)
 multi_task:
   stage: multi_task
   script:
@@ -102,7 +101,7 @@ scheduled_job:
   only:
     - schedules
 
-# ✅ Matrix Builds
+# ✅ Matrix Builds (using parallel matrix)
 matrix_test:
   stage: test
   parallel:
